@@ -1,0 +1,10 @@
+{
+  "name": "relic-vault",
+  "version": "2.0.0",
+  "description": "Game sharing site: anyone can upload a game with a thumbnail and status; anyone can download.",
+  "private": true,
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "dev": "node dev-server.js"
+  }
+}
