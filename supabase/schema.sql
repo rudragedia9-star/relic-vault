@@ -44,6 +44,11 @@ alter table public.games enable row level security;
 alter table public.reports enable row level security;
 alter table public.rate_events enable row level security;
 
+-- The website's server (secret key = service_role) needs table access. Newer Supabase
+-- projects don't grant this automatically, so grant it explicitly.
+grant select, insert, update, delete on public.games, public.reports, public.rate_events to service_role;
+grant usage, select on all sequences in schema public to service_role;
+
 -- ============ Functions used by the website ============
 create or replace function public.increment_downloads(p_id bigint)
 returns void language sql security definer set search_path = public as $$
